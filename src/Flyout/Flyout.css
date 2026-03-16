@@ -1,0 +1,255 @@
+@keyframes flyout-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes flyout-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+.flyout-content {
+  width: 100%;
+  height: 100%;
+  padding: 18px;
+  color: white;
+  box-sizing: border-box;
+  opacity: 0;
+  will-change: opacity, transform;
+  font-family: 'Segoe UI', sans-serif;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Custom scrollbar to match Windows 11 style */
+.flyout-content::-webkit-scrollbar {
+  width: 4px;
+}
+
+.flyout-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.flyout-content::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+}
+
+.flyout-content::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.flyout-content.visible {
+  animation: flyout-in 200ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.flyout-content.hidden {
+  animation: flyout-out 100ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.flyout-content.suspended {
+  animation: none;
+  opacity: 0;
+  transform: none;
+}
+
+.flyout-content h2 {
+  margin: 0 0 4px 0;
+  padding: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.flyout-content p {
+  margin: 0;
+  padding: 0;
+  font-size: 15px;
+}
+
+/* Volume Mixer Styles */
+.volume-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+}
+
+.volume-item.master {
+  padding-bottom: 4px;
+}
+
+.volume-item.important .app-name {
+  color: #70b1ff;
+}
+
+.divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 4px 0;
+}
+
+.volume-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+}
+
+.app-identity {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.app-icon {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.app-icon-placeholder {
+  width: 16px;
+  height: 16px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.app-name {
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 180px;
+}
+
+.volume-header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.volume-percent {
+  opacity: 0.7;
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  min-width: 32px;
+  text-align: right;
+}
+
+/* Equalizer Animation */
+.equalizer {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+  width: 12px;
+}
+
+.eq-bar {
+  flex: 1;
+  background: #70b1ff;
+  border-radius: 1px;
+  animation: eq-bounce 0.8s ease-in-out infinite;
+  transform-origin: bottom;
+}
+
+.eq-bar:nth-child(1) { animation-delay: 0.1s; }
+.eq-bar:nth-child(2) { animation-delay: 0.3s; height: 100%; }
+.eq-bar:nth-child(3) { animation-delay: 0.2s; }
+
+@keyframes eq-bounce {
+  0% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+  100% { transform: scaleY(0.3); }
+}
+
+
+.volume-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  -webkit-app-region: no-drag;
+}
+
+
+.slider-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  height: 20px;
+  -webkit-app-region: no-drag;
+}
+
+.mute-button {
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+.mute-button:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.volume-slider {
+  flex: 1;
+  appearance: none;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+  outline: none;
+  /* CRITICAL: Force the input to be non-draggable */
+  -webkit-app-region: no-drag !important; 
+  /* Prevent the browser from trying to handle touch/drag itself */
+  touch-action: none; 
+}
+
+/* Ensure the thumb (the part you actually grab) is also set to no-drag */
+.volume-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: white;
+  cursor: pointer;
+  border: 2px solid #0078d4;
+  -webkit-app-region: no-drag !important;
+  position: relative;
+  z-index: 10;
+}
+
+/* If you have a global drag set on the body or html, 
+   make sure the mixer area is a safe zone */
+.volume-mixer {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 12px;
+  -webkit-app-region: no-drag !important;
+}
+
+.volume-slider:active::-webkit-slider-thumb {
+  background: #0078d4;
+}

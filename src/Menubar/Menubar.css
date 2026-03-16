@@ -1,0 +1,143 @@
+.menubar {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  color: white;
+  border-bottom: 1px solid #3b3b3b;
+  overflow: hidden;
+  padding: 0 4px;
+  font-family: 'Segoe UI', sans-serif;
+  animation: slideIn 175ms ease-in-out both;
+}
+@keyframes slideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.menubar-content {
+  transform: translateY(2px);
+  display: flex;
+  align-items: center;
+  width: 100%;
+  justify-content: space-between;
+  flex-direction: row;
+}
+
+.menubar-right {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transform: translateY(1px);
+}
+
+.menubar-button {
+  background-color: transparent;
+  border: none;
+  color: white;
+  padding: 5px 8px;
+  text-align: center;
+  vertical-align: middle;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 15px;
+  border-radius: 5px;
+  scale: 1;
+  transition: all 0.1s ease-in-out;
+}
+.menubar-button:hover {
+  background-color: #00000015;
+}
+.menubar-button:active {
+  background-color: #00000028;
+}
+
+.time {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.menubar-icons {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.flyout-anchor {
+  position: relative;
+}
+
+.icon-button {
+  padding: 2px 5px;
+}
+
+.menubar-icon {
+  width: 20px;
+  height: 20px;
+}
+.battery-icon {
+  height: 23px;
+  width: 23px;
+  transform: translateY(1px);
+}
+.volume-icon {
+  height: 19px;
+  width: 19px;
+  transform: translateX(1px) translateY(1px);
+}
+.brightness-icon {
+  height: 20px;
+  width: 20px;
+  transform: translateY(1px);
+  margin-right: 2px;
+}
+
+.flyout-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 210px;
+  background-color: #1f1f1f;
+  border: 1px solid #3b3b3b;
+  border-radius: 8px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 100;
+}
+
+.flyout-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #d8d8d8;
+  padding: 2px 6px;
+}
+
+.flyout-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.flyout-item {
+  background: transparent;
+  border: none;
+  color: white;
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.flyout-item:hover {
+  background-color: #00000028;
+}
